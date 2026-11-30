@@ -1,43 +1,44 @@
-name: Test kursdata
+name: Julekulene 2026
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: julekulene-pages
+  cancel-in-progress: false
 
 jobs:
-  test-prices:
+  publish:
     runs-on: ubuntu-latest
 
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: pip install yfinance
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-      - name: Test stock prices
+      - name: Prepare website
         run: |
-          python - <<'PY'
-          import yfinance as yf
+          mkdir -p site
+          cp index.html prices.json site/
 
-          symbols = [
-              "QBTS", "WULF", "NBIS",
-              "MGN.OL", "MU", "UEC",
-              "SNDK", "SBET"
-          ]
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
 
-          for symbol in symbols:
-              try:
-                  data = yf.Ticker(symbol).history(
-                      period="5d",
-                      auto_adjust=False
-                  )
-                  print(f"\n{symbol}")
-                  print(data[["Close"]].to_string())
-              except Exception as e:
-                  print(f"{symbol}: {e}")
-          PY
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v4
