@@ -1,13 +1,13 @@
 {
   "start": {
-    "QBTS": null,
-    "WULF": null,
-    "NBIS": null,
-    "MGN": null,
-    "MU": null,
-    "UEC": null,
-    "SNDK": null,
-    "SBET": null,
+    "QBTS": 8.12,
+    "WULF": 11.91,
+    "NBIS": 95.33,
+    "MGN": 18.63,
+    "MU": 690.46,
+    "UEC": 6.18,
+    "SNDK": 89.83,
+    "SBET": 4.63,
     "VALOUR SUI SEK": 6.37
   },
   "days": {}
