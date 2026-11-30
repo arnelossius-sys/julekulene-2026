@@ -1,0 +1,43 @@
+name: Test kursdata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-prices:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install yfinance
+
+      - name: Test stock prices
+        run: |
+          python - <<'PY'
+          import yfinance as yf
+
+          symbols = [
+              "QBTS", "WULF", "NBIS",
+              "MGN.OL", "MU", "UEC",
+              "SNDK", "SBET"
+          ]
+
+          for symbol in symbols:
+              try:
+                  data = yf.Ticker(symbol).history(
+                      period="5d",
+                      auto_adjust=False
+                  )
+                  print(f"\n{symbol}")
+                  print(data[["Close"]].to_string())
+              except Exception as e:
+                  print(f"{symbol}: {e}")
+          PY
